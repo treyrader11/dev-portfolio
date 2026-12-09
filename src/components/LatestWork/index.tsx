@@ -9,6 +9,7 @@ import { cn, createScrollPositions } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/useWindowDimensions";
 import PageTitle from "../PageTitle";
 import Scrollbar from "../Scrollbar";
+import { clientPath } from "@/features/portfolio/lib/client-path";
 import type { ProjectData } from "@/types/data";
 
 interface Props {
@@ -106,7 +107,7 @@ export default function LatestWork({ className, projects }: Props) {
           delay={0.8}
           backgroundColor="transparent"
           containerClass={cn("h-0", "font-pp-acma")}
-          title="Latest Work."
+          title="Clients."
           className={cn("py-0 md:text-[5vw]")}
         />
       </motion.div>
@@ -144,6 +145,7 @@ export default function LatestWork({ className, projects }: Props) {
             <div data-snap-anchor aria-hidden className="h-0" />
             <LatestWorkFlipCard
               project={project}
+              href={clientPath(project.title)}
               position={projectPositions[i]}
             />
           </React.Fragment>
@@ -155,8 +157,8 @@ export default function LatestWork({ className, projects }: Props) {
       <div className={cn("relative", "z-20", "pb-24")}>
         <Rounded
           backgroundColor="#934e00"
-          text="See all projects"
-          href="/portfolio"
+          text="See all clients"
+          href="/clients"
           className={cn(
             "border-secondary",
             "rounded-full",

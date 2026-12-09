@@ -627,7 +627,7 @@ export function ProjectDetailPage({ project }: Props) {
                   }
                   className="size-4 accent-success"
                 />
-                Show in Latest Work
+                Client (home page and /clients)
               </label>
             </div>
           </div>

@@ -5,13 +5,15 @@ import type { ProjectData } from "@/types/data";
 
 interface Props {
   project: ProjectData;
+  /** Defaults to the project page; the home Clients section passes /clients/<slug>. */
+  href?: string;
 }
 
 // Back face of the flip card — the same laptop frame as the front, but with the
 // mockup-back image inside, and the "View" button overlaid on the screen. Sits
 // inside a `relative` wrapper (from LatestWorkFlipCard) so the button centers over
 // the mockup and layers above the frame.
-export default function LatestWorkCardBack({ project }: Props) {
+export default function LatestWorkCardBack({ project, href }: Props) {
   return (
     <>
       <LaptopMockup
@@ -32,7 +34,7 @@ export default function LatestWorkCardBack({ project }: Props) {
           "-translate-x-1/2",
           "-translate-y-1/2"
         )}
-        href={`/portfolio/${slugify(project.title)}`}
+        href={href ?? `/portfolio/${slugify(project.title)}`}
       />
     </>
   );

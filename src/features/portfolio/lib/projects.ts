@@ -52,7 +52,10 @@ export async function getAllProjects(): Promise<ProjectData[]> {
   }
 }
 
-export async function getLatestWorkProjects(): Promise<ProjectData[]> {
+// Clients: projects flagged `isRecent` (shown as "Client" in the admin), in
+// sortOrder. They lead the home page and get their own /clients/<slug> page,
+// and stay in the full project list (/portfolio) too.
+export async function getClientProjects(): Promise<ProjectData[]> {
   try {
     const items = await prisma.project.findMany({
       where: { isRecent: true },
@@ -61,6 +64,31 @@ export async function getLatestWorkProjects(): Promise<ProjectData[]> {
     return items.map(mapProjectToData);
   } catch {
     return [];
+  }
+}
+
+/** Readable slugs for the client pages, e.g. "Lemon Kelly" -> "lemon-kelly". */
+export async function getClientSlugs(): Promise<string[]> {
+  try {
+    const items = await prisma.project.findMany({
+      where: { isRecent: true },
+      select: { title: true },
+    });
+    return items.map((i) => slugify(i.title)).filter(Boolean);
+  } catch {
+    return [];
+  }
+}
+
+export async function getClientBySlug(
+  slug: string,
+): Promise<ProjectData | null> {
+  try {
+    const items = await prisma.project.findMany({ where: { isRecent: true } });
+    const match = items.find((p) => slugify(p.title) === slug);
+    return match ? mapProjectToData(match) : null;
+  } catch {
+    return null;
   }
 }
 

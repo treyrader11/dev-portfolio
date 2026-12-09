@@ -200,12 +200,15 @@ interface Props {
   project: ProjectData;
   className?: string;
   position?: ScrollPosition;
+  /** Where the card's "View" button goes (defaults to the project page). */
+  href?: string;
 }
 
 export default function LatestWorkFlipCard({
   project,
   className,
   position,
+  href,
 }: Props) {
   const container = useRef<HTMLDivElement>(null);
 
@@ -364,7 +367,7 @@ export default function LatestWorkFlipCard({
           )}
           onClick={handleFlip}
         >
-          <LatestWorkCardBack project={project} />
+          <LatestWorkCardBack project={project} href={href} />
         </div>
       </motion.div>
 

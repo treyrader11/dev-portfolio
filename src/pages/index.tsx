@@ -13,7 +13,7 @@ import Freelance from "@/components/Freelance";
 import Hero from "@/components/Hero";
 import PositionProvider from "@/components/providers/PositionProvider";
 import {
-  getLatestWorkProjects,
+  getClientProjects,
   getSliderProjects,
   type SliderProject,
 } from "@/features/portfolio/lib/projects";
@@ -40,13 +40,13 @@ interface LocomotiveScrollInstance {
 }
 
 interface HomeProps {
-  latestWorkProjects: ProjectData[];
+  clientProjects: ProjectData[];
   sliderProjects: SliderProject[];
   avatarUrl: string;
 }
 
 const Home: NextPage<HomeProps> = ({
-  latestWorkProjects,
+  clientProjects,
   sliderProjects,
   avatarUrl,
 }) => {
@@ -256,7 +256,7 @@ const Home: NextPage<HomeProps> = ({
         <PositionProvider>
           <LatestWork
             className={cn("bg-white")}
-            projects={latestWorkProjects}
+            projects={clientProjects}
           />
         </PositionProvider>
 
@@ -276,14 +276,14 @@ export default Home;
 // Static generation + ISR: the home page ships as static HTML (SEO-friendly,
 // no client-side data fetching) and revalidates so admin edits surface quickly.
 export const getStaticProps: GetStaticProps<HomeProps> = async () => {
-  const [latestWorkProjects, sliderProjects, user] = await Promise.all([
-    getLatestWorkProjects(),
+  const [clientProjects, sliderProjects, user] = await Promise.all([
+    getClientProjects(),
     getSliderProjects(),
     getUserData(),
   ]);
   return {
     props: {
-      latestWorkProjects,
+      clientProjects,
       sliderProjects,
       avatarUrl: resolveAvatarUrl(user),
     },

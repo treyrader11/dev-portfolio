@@ -180,6 +180,17 @@ The create-event page has a top-level AI provider/model dropdown seeded from the
 
 Pattern to reuse for any future AI web-search feature: add a self-contained `*-research.ts` that mirrors `fqd-research.ts` (provider fallback + `Output.object/array` + web search), and expose AI as an **option alongside** the existing source — never replace the current API.
 
+### Clients (public)
+
+Clients are portfolio projects flagged `isRecent` (labelled "Client" in `admin/projects`; there is no separate DB column). They:
+
+- Lead the home page **Clients.** section (`LatestWork`, data from `getClientProjects()`), in the admin list's `sortOrder`
+- Each get a page at `/clients/<slug>` (`pages/clients/[client].tsx`, slug = `slugify(title)`), listed at `/clients`
+- Stay in the full project list: `/portfolio` and `/portfolio/<slug>` keep working for every project
+- Link with `clientPath(title)` from `src/features/portfolio/lib/client-path.ts` (browser-safe; `projects.ts` imports Prisma)
+
+`revalidateProjects` also rebuilds `/clients` and every `/clients/<slug>`. `scripts/seed-clients.ts` is a re-runnable script that added Kakesco and Lemon Kelly and set the client and Sliding Images order (`bun --env-file=.env.local scripts/seed-clients.ts`); later changes belong in the admin.
+
 ### API Routes Pattern
 
 API routes in `pages/api/` are the mutation layer. Keep them thin — import logic from `features/` or `lib/`.

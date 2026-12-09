@@ -17,6 +17,8 @@ interface Props {
   image?: ProjectImage;
   tags: string[];
   color?: string;
+  /** Row link; defaults to the project page (/portfolio/<slug>). */
+  href?: string;
   // Hovering the row drives the shared cursor modal (card + dot + "View"),
   // provided by the Portfolio only on pointer devices — undefined on touch.
   manageModal?: (isActive: boolean, index: number, x: number, y: number) => void;
@@ -28,6 +30,7 @@ export default function PortfolioItem({
   category,
   image,
   tags,
+  href,
   manageModal,
 }: Props) {
   const logo = image?.icon ? resolveImageSrc(image.icon, "/images") : null;
@@ -80,7 +83,7 @@ export default function PortfolioItem({
       )}
 
       <Link
-        href={`/portfolio/${slugify(title)}`}
+        href={href ?? `/portfolio/${slugify(title)}`}
         scroll={false}
         aria-label={`View ${title} project`}
         // NOTE: not the `block` utility — it collides with a global

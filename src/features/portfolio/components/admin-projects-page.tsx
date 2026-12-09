@@ -121,8 +121,9 @@ export function AdminProjectsPage({ projects: initial }: Props) {
     }
   }
 
-  // Toggle whether a project appears in the public "Latest Work" section. That
-  // section renders recent projects in this list's order.
+  // Toggle whether a project is a client (the `isRecent` flag): clients lead
+  // the home page "Clients" section in this list's order and get their own
+  // /clients/<slug> page.
   async function toggleRecent(item: ProjectItem) {
     const next = !item.isRecent;
     setItems((prev) =>
@@ -140,7 +141,7 @@ export function AdminProjectsPage({ projects: initial }: Props) {
       addNotification({ text: "Couldn't update", variant: "error" });
     } else {
       addNotification({
-        text: next ? "Added to Latest Work" : "Removed from Latest Work",
+        text: next ? "Marked as a client" : "No longer a client",
         variant: "success",
       });
     }
@@ -174,9 +175,10 @@ export function AdminProjectsPage({ projects: initial }: Props) {
 
         <p className="mb-4 text-xs text-light-400">
           Click a card to edit it, or press and hold to drag and reorder. The
-          star adds a project to the home page &ldquo;Latest Work&rdquo;
-          section, shown in this order; the image icon adds its poster to the
-          home &ldquo;Sliding Images&rdquo; strip.
+          star makes a project a client: it shows in the home page
+          &ldquo;Clients&rdquo; section in this order and gets its own
+          /clients page. The image icon adds its poster to the home
+          &ldquo;Sliding Images&rdquo; strip.
         </p>
 
         {/* GitHub repositories management */}
@@ -299,7 +301,7 @@ export function AdminProjectsPage({ projects: initial }: Props) {
                 </div>
               </div>
 
-              {/* Controls: Latest Work toggle + delete. data-no-drag +
+              {/* Controls: Client toggle + delete. data-no-drag +
                   stopPropagation so they never start a drag or open the editor. */}
               <div
                 data-no-drag
@@ -322,7 +324,7 @@ export function AdminProjectsPage({ projects: initial }: Props) {
                   ) : (
                     <RiStarLine className="size-3.5" />
                   )}
-                  {item.isRecent ? "In Latest Work" : "Add to Latest Work"}
+                  {item.isRecent ? "Client" : "Make client"}
                 </button>
 
                 <button
