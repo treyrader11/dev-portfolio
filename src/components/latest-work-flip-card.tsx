@@ -192,7 +192,10 @@ import { cn } from "@/lib/utils";
 import { PositionContext } from "@/lib/contexts";
 import LatestWorkCardFront from "./latest-work-card-front";
 import LatestWorkCardBack from "./latest-work-card-back";
+import LaptopMockup from "./laptop-mockup";
 import MaskedRevealText from "./masked-reveal-text";
+import { ClientDemoVideo } from "@/features/portfolio/components/client-demo-video";
+import { getClientDemo } from "@/features/portfolio/lib/client-demo";
 import type { ProjectData } from "@/types/data";
 import type { ScrollPosition } from "@/types/components";
 
@@ -211,6 +214,8 @@ export default function LatestWorkFlipCard({
   href,
 }: Props) {
   const container = useRef<HTMLDivElement>(null);
+  // With a demo, the video takes the front and the cover/shots move to the back.
+  const demo = getClientDemo(project.title);
 
   const positionContext = useContext(PositionContext);
   const { setActivePosition, setActivePositionProgress } =
@@ -336,7 +341,17 @@ export default function LatestWorkFlipCard({
           className={cn(cardSize, "cursor-pointer pointer-events-auto")}
           onClick={handleFlip}
         >
-          <LatestWorkCardFront project={project} showControls={snapped} />
+          {demo ? (
+            <LaptopMockup className="w-full">
+              <ClientDemoVideo
+                demo={demo}
+                title={project.title}
+                active={snapped && !isFlipped}
+              />
+            </LaptopMockup>
+          ) : (
+            <LatestWorkCardFront project={project} showControls={snapped} />
+          )}
         </div>
       </motion.div>
 
@@ -367,7 +382,12 @@ export default function LatestWorkFlipCard({
           )}
           onClick={handleFlip}
         >
-          <LatestWorkCardBack project={project} href={href} />
+          <LatestWorkCardBack
+            project={project}
+            href={href}
+            showCover={Boolean(demo)}
+            showControls={snapped && isFlipped}
+          />
         </div>
       </motion.div>
 

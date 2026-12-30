@@ -1,10 +1,13 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import { cn, resolveImageSrc } from "@/lib/utils";
 
 interface Props {
-  src: string;
-  alt: string;
+  src?: string;
+  alt?: string;
   className?: string;
+  /** Custom screen content (e.g. a video), shown instead of `src`. */
+  children?: ReactNode;
 }
 
 // mockup-laptop-frame.png is 1417 x 1417 — a perfect square
@@ -19,7 +22,12 @@ const SCREEN = { top: "32.6%", left: "16.9%", width: "66.3%", height: "38.3%" };
 // close to the viewport width.
 const SIZES = "(max-width: 640px) 94vw, 900px";
 
-export default function LaptopMockup({ src, alt, className }: Props) {
+export default function LaptopMockup({
+  src = "",
+  alt = "",
+  className,
+  children,
+}: Props) {
   const resolvedSrc = resolveImageSrc(src);
 
   return (
@@ -29,7 +37,9 @@ export default function LaptopMockup({ src, alt, className }: Props) {
     >
       {/* Screenshot sits behind the transparent screen hole */}
       <div className="absolute overflow-hidden" style={SCREEN}>
-        {resolvedSrc ? (
+        {children ? (
+          children
+        ) : resolvedSrc ? (
           <Image
             src={resolvedSrc}
             alt={alt}
