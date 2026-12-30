@@ -100,6 +100,21 @@ export async function fetchAllRepos(
   }
 }
 
+// GitHub wraps every code token in a <span class="pl-*"> and repeats each snippet
+// in a copy-button attribute. The site styles/uses neither, and on a code-heavy
+// README they are most of the page data, so drop them. Code text is untouched.
+function slimReadmeHtml(html: string): string {
+  const keepSpan: boolean[] = [];
+  return html
+    .replace(/ data-snippet-clipboard-copy-content="[^"]*"/g, "")
+    .replace(/<span\b[^>]*>|<\/span>/g, (tag) => {
+      if (tag === "</span>") return (keepSpan.pop() ?? true) ? tag : "";
+      const keep = !/^<span class="pl-[^"]*">$/.test(tag);
+      keepSpan.push(keep);
+      return keep ? tag : "";
+    });
+}
+
 // Full detail for one repo: base repo + language breakdown + rendered README.
 export async function fetchRepoDetail(
   username: string,
@@ -121,7 +136,7 @@ export async function fetchRepoDetail(
       fetch(`${base}/readme`, {
         headers: ghHeaders(token, "application/vnd.github.html+json"),
       })
-        .then((r) => (r.ok ? r.text() : null))
+        .then(async (r) => (r.ok ? slimReadmeHtml(await r.text()) : null))
         .catch(() => null),
     ]);
 

@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "lsof -ti:3000 | xargs kill -9 2>/dev/null; bash scripts/dev-open-browser.sh & next dev -p 3000",
     "push": "git checkout main && git merge develop && git push origin main && git checkout develop",
-    "build": "prisma generate && next build",
+    "build": "prisma generate && NODE_OPTIONS=\"$NODE_OPTIONS --no-experimental-webstorage\" next build",
     "start": "next start",
     "lint": "next lint",
     "email": "email dev --dir src/lib/emails"
