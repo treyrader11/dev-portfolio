@@ -33,6 +33,20 @@ const charVariants: Variants = {
 export interface RevealLine {
   text: string;
   className?: string;
+  /** Hex gradient stops spread across the characters. Colored per character
+   *  because background-clip text does not paint on transformed children. */
+  colors?: string[];
+}
+
+function colorAt(stops: string[], t: number): string {
+  const pos = t * (stops.length - 1);
+  const i = Math.min(Math.floor(pos), Math.max(stops.length - 2, 0));
+  const channels = (hex: string) =>
+    [1, 3, 5].map((start) => parseInt(hex.slice(start, start + 2), 16));
+  const from = channels(stops[i]);
+  const to = channels(stops[i + 1] ?? stops[i]);
+  const mixed = from.map((c, k) => Math.round(c + (to[k] - c) * (pos - i)));
+  return `rgb(${mixed.join(", ")})`;
 }
 
 interface Props {
@@ -64,6 +78,16 @@ export default function MaskedRevealText({ lines, show, className }: Props) {
                   aria-hidden
                   variants={charVariants}
                   className="inline-block will-change-transform"
+                  style={
+                    line.colors?.length
+                      ? {
+                          color: colorAt(
+                            line.colors,
+                            ci / Math.max(line.text.length - 1, 1),
+                          ),
+                        }
+                      : undefined
+                  }
                 >
                   {char === " " ? " " : char}
                 </motion.span>

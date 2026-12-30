@@ -196,6 +196,7 @@ import LaptopMockup from "./laptop-mockup";
 import MaskedRevealText from "./masked-reveal-text";
 import { ClientDemoVideo } from "@/features/portfolio/components/client-demo-video";
 import { getClientDemo } from "@/features/portfolio/lib/client-demo";
+import { getClientTheme } from "@/features/portfolio/lib/client-theme";
 import type { ProjectData } from "@/types/data";
 import type { ScrollPosition } from "@/types/components";
 
@@ -216,6 +217,7 @@ export default function LatestWorkFlipCard({
   const container = useRef<HTMLDivElement>(null);
   // With a demo, the video takes the front and the cover/shots move to the back.
   const demo = getClientDemo(project.title);
+  const theme = getClientTheme(project.title);
 
   const positionContext = useContext(PositionContext);
   const { setActivePosition, setActivePositionProgress } =
@@ -391,6 +393,16 @@ export default function LatestWorkFlipCard({
         </div>
       </motion.div>
 
+      {/* Fetches the client's fonts before the caption first animates in, so it
+          never starts in a fallback face. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute bottom-0 opacity-0"
+      >
+        <span className={theme.title}>A</span>
+        <span className={theme.category}>A</span>
+      </div>
+
       {/* Caption below the card — the masked text-reveal from the Evolve demos
           page. It plays IN when this card snaps into place and OUT (masking up)
           when it snaps away, keyed off the same `snapped` signal as the
@@ -416,27 +428,14 @@ export default function LatestWorkFlipCard({
         lines={[
           {
             text: project.title,
-            className: cn(
-              "font-pp-acma",
-              "font-bold",
-              "uppercase",
-              "tracking-wide",
-              "leading-none",
-              "text-dark",
-              "text-3xl sm:text-5xl",
-            ),
+            className: theme.title,
+            colors: theme.titleColors,
           },
           ...(project.category
             ? [
                 {
                   text: project.category,
-                  className: cn(
-                    "font-pp-acma",
-                    "uppercase",
-                    "tracking-[0.25em]",
-                    "text-secondary",
-                    "text-xs sm:text-sm",
-                  ),
+                  className: theme.category,
                 },
               ]
             : []),

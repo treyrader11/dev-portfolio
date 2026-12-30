@@ -6,6 +6,8 @@ interface Props {
   src?: string;
   alt?: string;
   className?: string;
+  /** Shows the image at half opacity over black, e.g. behind a button. */
+  dimmed?: boolean;
   /** Custom screen content (e.g. a video), shown instead of `src`. */
   children?: ReactNode;
 }
@@ -26,6 +28,7 @@ export default function LaptopMockup({
   src = "",
   alt = "",
   className,
+  dimmed,
   children,
 }: Props) {
   const resolvedSrc = resolveImageSrc(src);
@@ -36,7 +39,10 @@ export default function LaptopMockup({
       style={{ aspectRatio: FRAME_ASPECT }}
     >
       {/* Screenshot sits behind the transparent screen hole */}
-      <div className="absolute overflow-hidden" style={SCREEN}>
+      <div
+        className={cn("absolute overflow-hidden", dimmed && "bg-black")}
+        style={SCREEN}
+      >
         {children ? (
           children
         ) : resolvedSrc ? (
@@ -45,7 +51,7 @@ export default function LaptopMockup({
             alt={alt}
             fill
             sizes={SIZES}
-            className="object-cover"
+            className={cn("object-cover", dimmed && "opacity-50")}
           />
         ) : (
           <div className="size-full bg-black" />

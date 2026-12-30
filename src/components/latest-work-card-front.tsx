@@ -1,14 +1,21 @@
 import LaptopMockup from "./laptop-mockup";
 import { Carousel } from "./carousel";
+import { getClientTheme } from "@/features/portfolio/lib/client-theme";
 import type { ProjectData, ProjectImage } from "@/types/data";
 
 interface Props {
   project: ProjectData;
   // Reveal the carousel arrows/dots only once the project has snapped into place.
   showControls?: boolean;
+  /** Half-opacity shots, for when the back face overlays its View button. */
+  dimmed?: boolean;
 }
 
-export default function LatestWorkCardFront({ project, showControls }: Props) {
+export default function LatestWorkCardFront({
+  project,
+  showControls,
+  dimmed,
+}: Props) {
   const image =
     project.image && typeof project.image === "object"
       ? (project.image as ProjectImage)
@@ -22,6 +29,7 @@ export default function LatestWorkCardFront({ project, showControls }: Props) {
     return (
       <Carousel
         overlayControls
+        accentColor={getClientTheme(project.title).accent}
         // Arrows/dots appear only once the project is snapped into position.
         showControls={showControls}
         // Shots cover/uncover like the vertical card stack instead of sliding.
@@ -38,6 +46,7 @@ export default function LatestWorkCardFront({ project, showControls }: Props) {
             src={shot}
             alt={`${project.title} shot ${i + 1}`}
             className="w-full"
+            dimmed={dimmed}
           />
         ))}
       />
@@ -50,6 +59,7 @@ export default function LatestWorkCardFront({ project, showControls }: Props) {
       src={shots[0] || fallback}
       alt={`${project.title} preview`}
       className="w-full"
+      dimmed={dimmed}
     />
   );
 }

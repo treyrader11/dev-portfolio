@@ -48,6 +48,8 @@ interface CarouselProps {
   prevClassName?: string;
   nextClassName?: string;
   dotsClassName?: string;
+  /** Active dot color (defaults to the site's secondary color). */
+  accentColor?: string;
 }
 
 // Global reusable carousel. `slide` mode uses native horizontal scroll-snap so
@@ -64,6 +66,7 @@ export function Carousel({
   prevClassName,
   nextClassName,
   dotsClassName,
+  accentColor,
 }: CarouselProps) {
   const trackRef = useRef<HTMLUListElement>(null);
   const [current, setCurrent] = useState(0);
@@ -166,6 +169,11 @@ export function Carousel({
             "h-1.5 rounded-full transition-all",
             i === current ? "w-5 bg-secondary" : "w-1.5 bg-neutral-400/80",
           )}
+          style={
+            i === current && accentColor
+              ? { backgroundColor: accentColor }
+              : undefined
+          }
         />
       ))}
     </div>

@@ -2,6 +2,7 @@ import Rounded from "@/components/Rounded";
 import { cn, slugify } from "@/lib/utils";
 import LaptopMockup from "./laptop-mockup";
 import LatestWorkCardFront from "./latest-work-card-front";
+import { getClientTheme } from "@/features/portfolio/lib/client-theme";
 import type { ProjectData } from "@/types/data";
 
 interface Props {
@@ -15,32 +16,38 @@ interface Props {
 }
 
 // Back face of the flip card — the same laptop frame as the front, with either the
-// project cover (when the front plays a demo) or the mockup-back image inside, and the "View" button overlaid on the screen. Sits
-// inside a `relative` wrapper (from LatestWorkFlipCard) so the button centers over
-// the mockup and layers above the frame.
+// project cover (when the front plays a demo) or the mockup-back image inside, at
+// half opacity so the "View" button overlaid on the screen stands out. Sits inside
+// a `relative` wrapper (from LatestWorkFlipCard) so the button layers above the frame.
 export default function LatestWorkCardBack({
   project,
   href,
   showCover,
   showControls,
 }: Props) {
+  const theme = getClientTheme(project.title);
+
   return (
     <>
       {showCover ? (
-        <LatestWorkCardFront project={project} showControls={showControls} />
+        <LatestWorkCardFront
+          project={project}
+          showControls={showControls}
+          dimmed
+        />
       ) : (
         <LaptopMockup
           src="/shots/mockup-back.png"
           alt={`${project.title} — view project`}
           className="w-full"
+          dimmed
         />
       )}
       <Rounded
         text="View"
-        backgroundColor="purple"
+        backgroundColor={theme.buttonHover}
         className={cn(
-          "bg-purple-400",
-          "p-4",
+          theme.button,
           "absolute",
           "left-1/2",
           // Low on the screen over a cover, so it does not hide the logo/headline.

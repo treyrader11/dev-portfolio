@@ -10,6 +10,7 @@ import { useIsMobile } from "@/hooks/useWindowDimensions";
 import PageTitle from "../PageTitle";
 import Scrollbar from "../Scrollbar";
 import { clientPath } from "@/features/portfolio/lib/client-path";
+import { getClientTheme } from "@/features/portfolio/lib/client-theme";
 import type { ProjectData } from "@/types/data";
 
 interface Props {
@@ -24,6 +25,11 @@ export default function LatestWork({ className, projects }: Props) {
 
   const projectPositions = useMemo(
     () => createScrollPositions(projects),
+    [projects],
+  );
+
+  const accents = useMemo(
+    () => projects.map((p) => getClientTheme(p.title).accent),
     [projects],
   );
 
@@ -121,7 +127,11 @@ export default function LatestWork({ className, projects }: Props) {
       </motion.div>
 
       {/* Fixed, centered, non-scrolling — opacity drives its fade in/out. */}
-      <Scrollbar positions={projectPositions} opacity={scrollbarOpacity} />
+      <Scrollbar
+        positions={projectPositions}
+        opacity={scrollbarOpacity}
+        accents={accents}
+      />
 
       {projects.map((project, i) => {
         const isFirst = i === 0;

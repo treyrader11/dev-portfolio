@@ -11,9 +11,16 @@ interface Props {
   // Fade driven by the parent (0 until the first project enters view, 0 on exit).
   opacity?: MotionValue<number> | number;
   className?: string;
+  /** Progress fill per position, in order (defaults to purple). */
+  accents?: string[];
 }
 
-export default function Scrollbar({ positions, opacity, className }: Props) {
+export default function Scrollbar({
+  positions,
+  opacity,
+  className,
+  accents,
+}: Props) {
   const positionContext = useContext(PositionContext);
   if (positionContext == null) return null;
 
@@ -34,7 +41,7 @@ export default function Scrollbar({ positions, opacity, className }: Props) {
       )}
     >
       <motion.div style={{ opacity }} className="flex flex-col gap-2">
-        {positions.map(({ positionId }) => (
+        {positions.map(({ positionId }, i) => (
           <motion.div
             key={positionId}
             layout
@@ -51,7 +58,10 @@ export default function Scrollbar({ positions, opacity, className }: Props) {
           >
             {activePosition == positionId && (
               <motion.div
-                style={{ height: `calc(${activePositionProgress * 200}% + 0px)` }} // 200 not 100 since project cards only scroll half way
+                style={{
+                  height: `calc(${activePositionProgress * 200}% + 0px)`,
+                  backgroundColor: accents?.[i],
+                }} // 200 not 100 since project cards only scroll half way
                 className="w-full bg-purple-400"
               />
             )}
