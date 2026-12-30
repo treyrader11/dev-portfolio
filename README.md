@@ -74,6 +74,7 @@ An AI event pipeline for New Orleans events:
 
 ### Prerequisites
 
+- [Node.js](https://nodejs.org) 26.x (pinned in `package.json` and `.nvmrc`)
 - [Bun](https://bun.sh) (this project uses Bun exclusively)
 - A PostgreSQL database (e.g. Neon or Supabase)
 

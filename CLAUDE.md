@@ -22,6 +22,7 @@ Never let CLAUDE.md drift from the actual codebase. When you finish a task, if n
 - **Framework:** Next.js 15 (**Pages Router ONLY** — `pages/`, NOT `app/`)
 - **Language:** TypeScript (strict), React 19
 - **Package Manager:** Bun (NEVER npm/yarn/pnpm)
+- **Node.js:** 26.x LTS — pinned by `engines.node` in `package.json` (Vercel uses this over its dashboard setting) and `.nvmrc`; keep both and `@types/node` on the same major
 
 ## Tech Stack (actual)
 
