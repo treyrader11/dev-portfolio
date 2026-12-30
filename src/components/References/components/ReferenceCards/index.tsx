@@ -2,7 +2,7 @@
 
 import ProfilePicture from "@/components/ProfilePicture";
 import { cn } from "@/lib/utils";
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect, useCallback } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 
@@ -31,15 +31,7 @@ export default function ReferenceCards({ references, selected, setSelected }: Pr
     if (isClient && sliderRef.current) initializeCards();
   }, [isClient, sliderRef]);
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      if (!isAnimating) handleNext();
-    }, 2500);
-
-    return () => clearInterval(interval);
-  }, [isAnimating]);
-
-  const initializeCards = () => {
+  const initializeCards = useCallback(() => {
     if (!sliderRef.current) return;
     const cards = Array.from(sliderRef.current.querySelectorAll(".card"));
     gsap.to(cards, {
@@ -49,9 +41,9 @@ export default function ReferenceCards({ references, selected, setSelected }: Pr
       ease: "power3.out",
       stagger: -0.1,
     });
-  };
+  }, []);
 
-  const handleNext = () => {
+  const handleNext = useCallback(() => {
     if (isAnimating) return;
     setIsAnimating(true);
 
@@ -78,7 +70,15 @@ export default function ReferenceCards({ references, selected, setSelected }: Pr
     } else {
       setIsAnimating(false);
     }
-  };
+  }, [isAnimating, initializeCards]);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (!isAnimating) handleNext();
+    }, 2500);
+
+    return () => clearInterval(interval);
+  }, [isAnimating, handleNext]);
 
   return (
     <div

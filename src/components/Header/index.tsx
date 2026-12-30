@@ -42,7 +42,7 @@ export default function Header() {
 
   const handleNavMenu = useCallback(() => {
     setIsNavOpen((prevIsNavOpen) => !prevIsNavOpen);
-  }, []);
+  }, [setIsNavOpen]);
 
   // Avatar comes from the CMS (falls back to the bundled headshot). Fetched
   // client-side so this global header doesn't need per-page server props.

@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import AdminLayout from "@/features/admin/components/admin-layout";
 import { useTimer } from "../hooks/use-timer";
+import Image from "next/image";
 import Link from "next/link";
 import * as Popover from "@radix-ui/react-popover";
 import { RiMore2Fill, RiTimeLine, RiDeleteBinLine } from "react-icons/ri";
@@ -510,7 +511,7 @@ export function AdminJiraPage({ configured, issues: initialIssues, jiraError }: 
                         return (
                           <>
                             {m.avatarUrl ? (
-                              <img src={m.avatarUrl} alt="" className="w-5 h-5 rounded-full" />
+                              <Image unoptimized width={20} height={20} src={m.avatarUrl} alt="" className="w-5 h-5 rounded-full" />
                             ) : (
                               <span className="w-5 h-5 rounded-full bg-dark-600 flex items-center justify-center text-[10px] font-medium text-white">
                                 {m.displayName?.[0]}
@@ -555,7 +556,7 @@ export function AdminJiraPage({ configured, issues: initialIssues, jiraError }: 
                       className={`w-full text-left px-3 py-2 text-xs hover:bg-dark-600 flex items-center gap-2 ${selectedMember === m.accountId ? "bg-dark-400 font-medium" : ""}`}
                     >
                       {m.avatarUrl ? (
-                        <img src={m.avatarUrl} alt="" className="w-5 h-5 rounded-full flex-shrink-0" />
+                        <Image unoptimized width={20} height={20} src={m.avatarUrl} alt="" className="w-5 h-5 rounded-full flex-shrink-0" />
                       ) : (
                         <span className="w-5 h-5 rounded-full bg-dark-600 flex items-center justify-center text-[10px] font-medium text-white flex-shrink-0">
                           {m.displayName?.[0]}
@@ -692,7 +693,10 @@ export function AdminJiraPage({ configured, issues: initialIssues, jiraError }: 
                       {issue.fields?.assignee ? (
                         <div className="flex items-center gap-2">
                           {issue.fields.assignee.avatarUrls?.["24x24"] ? (
-                            <img
+                            <Image
+                              unoptimized
+                              width={20}
+                              height={20}
                               src={issue.fields.assignee.avatarUrls["24x24"]}
                               alt=""
                               className="w-5 h-5 rounded-full"
@@ -712,7 +716,10 @@ export function AdminJiraPage({ configured, issues: initialIssues, jiraError }: 
                       {issue.fields?.reporter ? (
                         <div className="flex items-center gap-2">
                           {issue.fields.reporter.avatarUrls?.["24x24"] ? (
-                            <img
+                            <Image
+                              unoptimized
+                              width={20}
+                              height={20}
                               src={issue.fields.reporter.avatarUrls["24x24"]}
                               alt=""
                               className="w-5 h-5 rounded-full"
